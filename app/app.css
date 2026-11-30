@@ -38,6 +38,7 @@ input:focus{border-color:var(--blue)}input:disabled{opacity:.6}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px}
 .plan{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(61,137,242,.05)}.plan.pro{border-color:rgba(19,35,58,.12)}
 .price{font-size:22px;font-weight:800;margin:4px 0}
+.plan ul.pl{margin:12px 0 16px;padding-left:18px;font-size:14px;line-height:1.7}
 .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .tools div{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;background:rgba(61,137,242,.05)}
 .tools span{font-size:13px;color:var(--dim)}.tools em{font-style:normal;font-size:12px;color:var(--faint)}.tools a{font-size:13px;font-weight:700}

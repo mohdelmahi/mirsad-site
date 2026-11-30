@@ -144,7 +144,7 @@
   document.querySelectorAll(".toggle button").forEach((b) => b.addEventListener("click", () => {
     interval = b.dataset.int;
     document.querySelectorAll(".toggle button").forEach((x) => x.classList.toggle("on", x === b));
-    document.querySelectorAll(".price").forEach((p) => { p.textContent = p.dataset[interval === "month" ? "m" : "y"]; });
+    document.querySelectorAll(".plans [data-m]").forEach((p) => { p.textContent = p.dataset[interval === "month" ? "m" : "y"]; });
   }));
   document.querySelectorAll("[data-plan]").forEach((b) => b.addEventListener("click", async () => {
     b.disabled = true; const label = b.textContent; b.textContent = "Opening checkout…";
