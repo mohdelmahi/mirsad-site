@@ -11,7 +11,7 @@
     <nav class="mx-links" aria-label="Main">
       <a href="../index.html#features">Features</a>
       <div class="mx-dd"><button class="mx-ddb" type="button" aria-expanded="false">Tools <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 4.5l3 3 3-3"/></svg></button>
-        <div class="mx-ddm mega"><div class="col"><h6>Product research</h6><a class="mi" href="../tools/chrome-extension.html"><b>Chrome extension <em class="bd bd-live">Live</em></b><small>Every product on an Amazon search page in one table, with fees and sales estimates</small></a><a class="mi" href="../app/#database"><b>Product Database <em class="bd bd-live">Live</em></b><small>Filter Amazon UAE, KSA and Egypt products by price, profit, rank and sales</small></a><a class="mi" href="../app/#tracker"><b>Product Tracker <em class="bd bd-live">Live</em></b><small>Follow sales, revenue and BSR of any product over time</small></a><a class="mi" href="../app/#tracker"><b>Alerts <em class="bd bd-live">Live</em></b><small>Get told when a price, review count, stock or BSR changes</small></a></div><div class="col"><h6>Keywords and listings</h6><div class="mi off"><b>Keyword Scout <em class="bd bd-soon">Soon</em></b><small>Search volume and Reverse ASIN for the keywords competitors rank for</small></div><a class="mi" href="../app/#keywords"><b>Keyword List <em class="bd bd-live">Live</em></b><small>Save the best keywords for each product, ready for your listing</small></a><a class="mi" href="../tools/listing-builder.html"><b>Listing builder <em class="bd bd-free">Free</em></b><small>Write your title, bullets and description within Amazon's limits</small></a></div><div class="col"><h6>Free tools</h6><a class="mi" href="../tools/profit-calculator.html"><b>Profit calculator <em class="bd bd-free">Free</em></b><small>Real referral and FBA fees for the UAE, Saudi Arabia and Egypt</small></a><a class="mi" href="../tools/amazon-url-builder.html"><b>Amazon URL builder <em class="bd bd-free">Free</em></b><small>Brand, ASIN, keyword and add-to-cart links in Amazon's own format</small></a><a class="mi" href="../tools/qr-code-generator.html"><b>QR code generator <em class="bd bd-free">Free</em></b><small>Turn any listing or store link into a QR code for packaging</small></a></div><div class="col"><h6>Reports and guides</h6><a class="mi" href="../niche-radar.html"><b>Niche Radar <em class="bd bd-monthly">Monthly</em></b><small>20 niches worth checking on Amazon UAE, new every month</small></a><a class="mi" href="../fee-cheat-sheet.html"><b>Fee cheat sheet <em class="bd bd-pdf">PDF</em></b><small>Every referral and FBA fee for the three marketplaces on one PDF</small></a><a class="mi" href="../pricing.html"><b>Plans and pricing</b><small>Starter and Professional, monthly or yearly</small></a></div></div>
+        <div class="mx-ddm mega"><div class="col"><h6>Product research</h6><a class="mi" href="../tools/chrome-extension.html"><b>Chrome extension <em class="bd bd-live">Live</em></b><small>Every product on an Amazon search page in one table, with fees and sales estimates</small></a><a class="mi" href="../app/#database"><b>Product Database <em class="bd bd-live">Live</em></b><small>Filter Amazon UAE, KSA and Egypt products by price, profit, rank and sales</small></a><a class="mi" href="../app/#tracker"><b>Product Tracker <em class="bd bd-live">Live</em></b><small>Follow sales, revenue and BSR of any product over time</small></a><a class="mi" href="../app/#tracker"><b>Alerts <em class="bd bd-live">Live</em></b><small>Get told when a price, review count, stock or BSR changes</small></a></div><div class="col"><h6>Keywords and listings</h6><div class="mi off"><b>Keyword Scout <em class="bd bd-soon">Soon</em></b><small>Search volume and Reverse ASIN for the keywords competitors rank for</small></div><a class="mi" href="../app/#keywords"><b>Keyword List <em class="bd bd-live">Live</em></b><small>Save the best keywords for each product, ready for your listing</small></a><a class="mi" href="../tools/listing-builder.html"><b>Listing builder <em class="bd bd-live">Live</em></b><small>Write your listing, get a 1-10 score and advice from Mirsad AI</small></a></div><div class="col"><h6>Free tools</h6><a class="mi" href="../tools/profit-calculator.html"><b>Profit calculator <em class="bd bd-free">Free</em></b><small>Real referral and FBA fees for the UAE, Saudi Arabia and Egypt</small></a><a class="mi" href="../tools/amazon-url-builder.html"><b>Amazon URL builder <em class="bd bd-free">Free</em></b><small>Brand, ASIN, keyword and add-to-cart links in Amazon's own format</small></a><a class="mi" href="../tools/qr-code-generator.html"><b>QR code generator <em class="bd bd-free">Free</em></b><small>Turn any listing or store link into a QR code for packaging</small></a></div><div class="col"><h6>Reports and guides</h6><a class="mi" href="../niche-radar.html"><b>Niche Radar <em class="bd bd-monthly">Monthly</em></b><small>20 niches worth checking on Amazon UAE, new every month</small></a><a class="mi" href="../fee-cheat-sheet.html"><b>Fee cheat sheet <em class="bd bd-pdf">PDF</em></b><small>Every referral and FBA fee for the three marketplaces on one PDF</small></a><a class="mi" href="../pricing.html"><b>Plans and pricing</b><small>Starter and Professional, monthly or yearly</small></a></div></div>
       </div>
       <a href="../index.html#how">How it works</a>
       <a href="../pricing.html">Pricing</a>
@@ -87,6 +87,49 @@
   .overlap-box .flag { color: var(--estimated); font-family: var(--font-mono); font-size: 12.5px; }
   .overlap-box .clear { color: var(--live); font-family: var(--font-mono); font-size: 12.5px; }
 
+  .wrap.lb { max-width: 1100px; }
+  .lb-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-top: 24px; }
+  .lb-center { text-align: center; padding: 36px 24px; }
+  .lb-center h2 { margin: 0 0 8px; font-size: 22px; }
+  .lb-center p { color: var(--ink-dim); margin: 0 auto 18px; max-width: 520px; }
+  .lb-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .lb-row-c { justify-content: center; } .lb-between { justify-content: space-between; }
+  .lb-bar { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+  .lb-bar label { font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px; }
+  .lb-grow { flex: 1; min-width: 220px; }
+  select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--ink); font: inherit; font-size: 14.5px; padding: 10px 12px; border-radius: 4px; }
+  .lb-btn { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-weight: 700; font-size: 14px; border: 0; border-radius: 10px; padding: 11px 18px; background: var(--azure); color: #fff !important; cursor: pointer; text-decoration: none !important; white-space: nowrap; }
+  .lb-btn:disabled { opacity: .55; cursor: wait; }
+  .lb-btn.ghost { background: transparent; color: var(--ink) !important; border: 1.5px solid var(--border); }
+  .lb-btn.danger { background: transparent; color: var(--danger) !important; border: 1.5px solid var(--danger); }
+  .lb-btn.sm { padding: 6px 12px; font-size: 13px; }
+  .lb-small { font-size: 13px; color: var(--ink-dim); }
+  .lb-msg { font-size: 13.5px; color: var(--ink-dim); } .lb-msg.ok { color: var(--live); } .lb-msg.err { color: var(--danger); }
+  .lb-hint { font-size: 12.5px; color: var(--ink-dim); margin: -2px 0 8px; line-height: 1.5; }
+  .lb-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 24px; align-items: start; }
+  .lb-grid .tool-panel { margin-top: 24px; }
+  .lb-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; } .lb-meta .field { margin-bottom: 14px; } .lb-span { grid-column: 1 / -1; margin-bottom: 0 !important; }
+  .lb-side { position: sticky; top: 84px; }
+  .lb-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+  .lb-h2 { font-size: 18px; margin: 0 0 6px; } .lb-h3 { font-size: 14px; margin: 18px 0 8px; }
+  .lb-score { padding: 22px; text-align: center; }
+  .lb-gauge { width: 100%; max-width: 240px; display: block; margin: 6px auto 0; }
+  .lb-big { margin-top: -6px; } .lb-big b { font-size: 40px; font-weight: 800; } .lb-big span { color: var(--ink-dim); margin-left: 4px; }
+  .lb-grade { font-weight: 700; font-size: 14px; margin-bottom: 12px; }
+  .lb-subs { text-align: left; display: flex; flex-direction: column; gap: 8px; }
+  .lb-subs div { display: grid; grid-template-columns: 78px 1fr 34px; gap: 8px; align-items: center; font-size: 13px; }
+  .lb-subs i { height: 8px; background: #E8EDF3; border-radius: 6px; overflow: hidden; display: block; }
+  .lb-subs em { display: block; height: 100%; width: 0; border-radius: 6px; transition: width .4s ease, background .4s; }
+  .lb-subs b { text-align: right; font-variant-numeric: tabular-nums; }
+  .lb-fixes { text-align: left; margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.5; }
+  .lb-fixes li { margin-bottom: 6px; } .lb-fixes li small { color: var(--ink-dim); text-transform: uppercase; font-size: 10.5px; letter-spacing: .05em; margin-right: 4px; }
+  .lb-note { text-align: left; margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .lb-sug { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-top: 14px; }
+  .lb-sug h4 { margin: 0 0 6px; font-size: 14px; } .lb-sug .txt { background: var(--bg); border-radius: 6px; padding: 10px 12px; font-size: 14px; white-space: pre-wrap; margin: 6px 0; }
+  .lb-sug .why { font-size: 13px; color: var(--ink-dim); margin: 0 0 8px; }
+  .lb-tips { margin: 12px 0 0; padding-left: 20px; font-size: 14px; }
+  @media (max-width: 900px) { .lb-grid { grid-template-columns: 1fr; } .lb-side { position: static; order: -1; } .lb-meta { grid-template-columns: 1fr; } }
+
   .privacy-note { font-size: 13px; color: var(--ink-dim); margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
   .back-link { display: inline-block; margin-top: 20px; font-size: 13.5px; color: var(--ink-dim); }
 </style>
@@ -98,41 +141,112 @@
   </svg>
 </template>
 
-<main class="wrap">
-  <div class="eyebrow">Tools &middot; Listing builder <span class="status-pill">Live</span></div>
-  <h1>Check your draft against Amazon's actual field limits.</h1>
-  <p class="lede">Write your title, bullets, backend keywords, and description here. Each field checks itself live against Amazon's real character and byte limits, and flags backend keywords that duplicate words already in your title or bullets, since Amazon has already indexed those, and repeating them just wastes backend space.</p>
+<main class="wrap lb">
+  <div class="eyebrow">Tools &middot; Listing builder <span class="status-pill">Starter and Professional</span></div>
+  <h1>Write a listing that scores high.</h1>
+  <p class="lede">Write your title, bullets, backend search terms and description. Your listing score updates as you type, and Mirsad AI can review the whole listing and tell you what to change.</p>
 
-  <div class="scope-note">This checks structure, not content. It doesn't score your listing against competitors or write copy for you, that needs live listing data the extension reads, not something a static page can do. Limits shown are Amazon's general platform-wide Seller Central rules, the same across AE, SA, and EG, not independently hand-verified by marketplace the way the fee schedule is.</div>
+  <div id="lb-loading" class="lb-card lb-center">Checking your account&hellip;</div>
 
-  <div class="tool-panel">
-    <div class="field">
-      <div class="field-head"><label for="title">Title</label><span class="counter tabular" id="title-count">0 / 200</span></div>
-      <input type="text" id="title" placeholder="e.g. Forest Heal Coffee Scrub, Double Walled Glass Mugs Set of 2" />
+  <div id="lb-gate" class="lb-card lb-center" hidden>
+    <h2 id="lb-gate-h">Log in to use the Listing builder</h2>
+    <p id="lb-gate-p">The Listing builder, listing score and Mirsad AI are part of the Starter and Professional plans.</p>
+    <div class="lb-row lb-row-c"><a class="lb-btn" id="lb-gate-a" href="../app/">Log in</a><a class="lb-btn ghost" href="../pricing.html">See plans</a></div>
+  </div>
+
+  <div id="lb-app" hidden>
+    <div class="lb-card lb-bar">
+      <label class="lb-grow">My listings<select id="lb-pick"></select></label>
+      <button type="button" class="lb-btn ghost" id="lb-new">New listing</button>
+      <span id="lb-quota" class="lb-small"></span>
     </div>
 
-    <div class="field">
-      <div class="field-head"><label>Bullet points</label></div>
-      <div class="bullets">
-        <div class="bullet-row"><div class="bullet-num">1</div><div class="field"><div class="field-head"><span></span><span class="counter tabular" id="b1-count">0 / 255</span></div><textarea id="b1" rows="2" placeholder="Bullet point 1"></textarea></div></div>
-        <div class="bullet-row"><div class="bullet-num">2</div><div class="field"><div class="field-head"><span></span><span class="counter tabular" id="b2-count">0 / 255</span></div><textarea id="b2" rows="2" placeholder="Bullet point 2"></textarea></div></div>
-        <div class="bullet-row"><div class="bullet-num">3</div><div class="field"><div class="field-head"><span></span><span class="counter tabular" id="b3-count">0 / 255</span></div><textarea id="b3" rows="2" placeholder="Bullet point 3"></textarea></div></div>
-        <div class="bullet-row"><div class="bullet-num">4</div><div class="field"><div class="field-head"><span></span><span class="counter tabular" id="b4-count">0 / 255</span></div><textarea id="b4" rows="2" placeholder="Bullet point 4"></textarea></div></div>
-        <div class="bullet-row"><div class="bullet-num">5</div><div class="field"><div class="field-head"><span></span><span class="counter tabular" id="b5-count">0 / 255</span></div><textarea id="b5" rows="2" placeholder="Bullet point 5"></textarea></div></div>
+    <div class="lb-grid">
+      <div>
+        <div class="tool-panel lb-first">
+          <div class="lb-meta">
+            <div class="field"><div class="field-head"><label for="lb-name">Listing name</label><span class="counter tabular">only you see this</span></div>
+              <input type="text" id="lb-name" maxlength="120" placeholder="e.g. Coffee scrub 200g" /></div>
+            <div class="field"><div class="field-head"><label for="lb-mp">Marketplace</label></div>
+              <select id="lb-mp"><option value="ae">Amazon UAE</option><option value="sa">Amazon Saudi Arabia</option><option value="eg">Amazon Egypt</option></select></div>
+            <div class="field lb-span"><div class="field-head"><label for="lb-kw">Main keyword</label><span class="counter tabular">the search you most want to rank for</span></div>
+              <input type="text" id="lb-kw" maxlength="80" placeholder="e.g. coffee body scrub" /></div>
+          </div>
+        </div>
+
+        <div class="tool-panel">
+          <div class="field">
+            <div class="field-head"><label for="title">Title</label><span class="counter tabular" id="title-count">0 / 200</span></div>
+            <input type="text" id="title" placeholder="e.g. Forest Heal Coffee Scrub, Double Walled Glass Mugs Set of 2" />
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label>Bullet points</label></div>
+            <div class="bullets">
+              <div class="bullet-row"><div class="bullet-num">1</div><div class="field"><div class="field-head"><span></span><span class="counter tabular" id="b1-count">0 / 255</span></div><textarea id="b1" rows="2" placeholder="Bullet point 1"></textarea></div></div>
+              <div class="bullet-row"><div class="bullet-num">2</div><div class="field"><div class="field-head"><span></span><span class="counter tabular" id="b2-count">0 / 255</span></div><textarea id="b2" rows="2" placeholder="Bullet point 2"></textarea></div></div>
+              <div class="bullet-row"><div class="bullet-num">3</div><div class="field"><div class="field-head"><span></span><span class="counter tabular" id="b3-count">0 / 255</span></div><textarea id="b3" rows="2" placeholder="Bullet point 3"></textarea></div></div>
+              <div class="bullet-row"><div class="bullet-num">4</div><div class="field"><div class="field-head"><span></span><span class="counter tabular" id="b4-count">0 / 255</span></div><textarea id="b4" rows="2" placeholder="Bullet point 4"></textarea></div></div>
+              <div class="bullet-row"><div class="bullet-num">5</div><div class="field"><div class="field-head"><span></span><span class="counter tabular" id="b5-count">0 / 255</span></div><textarea id="b5" rows="2" placeholder="Bullet point 5"></textarea></div></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="backend">Backend search terms</label><span class="counter tabular" id="backend-count">0 / 250 bytes</span></div>
+            <p class="lb-hint">Hidden keywords you enter in Seller Central. Shoppers never see them, but Amazon uses them to match searches. Add synonyms, other spellings and Arabic or English versions that aren't already in your title or bullets. Separate words with spaces, no commas needed.</p>
+            <textarea id="backend" rows="2" placeholder="Words a shopper might search that aren't already in your title or bullets"></textarea>
+            <div class="overlap-box" id="overlap-box"></div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="description">Description</label><span class="counter tabular" id="description-count">0 / 2000</span></div>
+            <p class="lb-hint">The longer text further down the product page. Use it for the fuller story: how to use the product, what's in the box, materials, care and who it's for. Brands with A+ Content often show that instead.</p>
+            <textarea id="description" rows="6" placeholder="Product description"></textarea>
+          </div>
+        </div>
+
+        <div class="lb-actions">
+          <button type="button" class="lb-btn" id="lb-save">Save listing</button>
+          <button type="button" class="lb-btn ghost" id="lb-copy">Copy listing</button>
+          <button type="button" class="lb-btn danger" id="lb-del" hidden>Delete</button>
+          <span id="lb-msg" class="lb-msg" role="status"></span>
+        </div>
+
+        <div class="tool-panel" id="lb-ai">
+          <div class="lb-row lb-between"><h2 class="lb-h2">Mirsad AI review</h2><span id="lb-ai-quota" class="lb-small"></span></div>
+          <p class="lb-small">Mirsad AI reads your whole listing and suggests a better title, bullets, backend search terms and description, with the reason for each change. You choose what to use. Nothing changes until you press &ldquo;Use this&rdquo;.</p>
+          <button type="button" class="lb-btn" id="lb-ai-go">Ask Mirsad AI</button>
+          <span id="lb-ai-msg" class="lb-msg" role="status"></span>
+          <div id="lb-ai-out"></div>
+        </div>
       </div>
-    </div>
 
-    <div class="field">
-      <div class="field-head"><label for="backend">Backend search terms</label><span class="counter tabular" id="backend-count">0 / 250 bytes</span></div>
-      <textarea id="backend" rows="2" placeholder="Words a shopper might search that aren't already in your title or bullets"></textarea>
-      <div class="overlap-box" id="overlap-box"></div>
-    </div>
-
-    <div class="field">
-      <div class="field-head"><label for="description">Description</label><span class="counter tabular" id="description-count">0 / 2000</span></div>
-      <textarea id="description" rows="5" placeholder="Product description"></textarea>
+      <aside class="lb-side">
+        <div class="tool-panel lb-score" id="lb-score">
+          <h2 class="lb-h2">Listing score</h2>
+          <svg viewBox="0 0 220 128" class="lb-gauge" aria-hidden="true">
+            <defs><linearGradient id="lbg" x1="0" x2="1"><stop offset="0" stop-color="#D64545"/><stop offset=".5" stop-color="#E7A21A"/><stop offset="1" stop-color="#179D5B"/></linearGradient></defs>
+            <path d="M20 112 A90 90 0 0 1 200 112" fill="none" stroke="#E8EDF3" stroke-width="18" stroke-linecap="round"/>
+            <path d="M20 112 A90 90 0 0 1 200 112" fill="none" stroke="url(#lbg)" stroke-width="18" stroke-linecap="round"/>
+            <g id="lb-needle" style="transform-origin:110px 112px;transition:transform .5s ease"><line x1="110" y1="112" x2="110" y2="38" stroke="#13233A" stroke-width="4" stroke-linecap="round"/></g>
+            <circle cx="110" cy="112" r="8" fill="#13233A"/>
+            <text x="20" y="127" font-size="11" fill="#6B7A90" text-anchor="middle">1</text><text x="200" y="127" font-size="11" fill="#6B7A90" text-anchor="middle">10</text>
+          </svg>
+          <div class="lb-big"><b id="lb-total">1.0</b><span>/ 10</span></div>
+          <div id="lb-grade" class="lb-grade"></div>
+          <div class="lb-subs">
+            <div><span>Technique</span><i><em id="lb-s-tech"></em></i><b id="lb-v-tech">0</b></div>
+            <div><span>Style</span><i><em id="lb-s-style"></em></i><b id="lb-v-style">0</b></div>
+            <div><span>Content</span><i><em id="lb-s-content"></em></i><b id="lb-v-content">0</b></div>
+          </div>
+          <h3 class="lb-h3">How to raise your score</h3>
+          <ol id="lb-fixes" class="lb-fixes"></ol>
+          <p class="lb-small lb-note">The score checks your listing against Amazon's listing rules and common best practice. A high score gives you a stronger listing, but it can't promise a ranking.</p>
+        </div>
+      </aside>
     </div>
   </div>
+
   <div class="mx-get" id="mx-get" role="region" aria-label="Get Mirsad">
       <h3>See how your listing stacks up against everything on page one.</h3>
       <p>The Mirsad Chrome extension gives every product on an Amazon search page a Listing Quality Score, next to its price, BSR, fees and estimated sales, so you know what you’re competing with.</p>
@@ -145,95 +259,17 @@
   <div class="mx-wrap">
     <div class="mx-fgrid">
       <div><a class="mx-logo" href="../index.html"><img src="../img/mirsad-logo.png" alt="Mirsad Analytics" width="34" height="34"><span>MIRSAD</span></a><p>Amazon product research built for sellers in the UAE, Saudi Arabia and Egypt.</p></div>
-      <div><h5>Product</h5><a href="../tools/chrome-extension.html">Chrome extension</a><a href="../index.html#features">Features</a><a href="../index.html#how">How it works</a><a href="../pricing.html">Pricing</a></div>
-      <div><h5>Free tools</h5><a href="../tools/profit-calculator.html">Profit calculator</a><a href="../tools/qr-code-generator.html">QR code generator</a><a href="../tools/amazon-url-builder.html">Amazon URL builder</a><a href="../tools/listing-builder.html">Listing builder</a><a href="../fee-cheat-sheet.html">Fee cheat sheet (PDF)</a><a href="../niche-radar.html">Niche Radar (monthly)</a></div>
+      <div><h5>Product</h5><a href="../tools/chrome-extension.html">Chrome extension</a><a href="../index.html#features">Features</a><a href="../index.html#how">How it works</a><a href="../tools/listing-builder.html">Listing builder</a><a href="../pricing.html">Pricing</a></div>
+      <div><h5>Free tools</h5><a href="../tools/profit-calculator.html">Profit calculator</a><a href="../tools/qr-code-generator.html">QR code generator</a><a href="../tools/amazon-url-builder.html">Amazon URL builder</a><a href="../fee-cheat-sheet.html">Fee cheat sheet (PDF)</a><a href="../niche-radar.html">Niche Radar (monthly)</a></div>
       <div><h5>Company</h5><a href="../app/">Log in</a><a href="../faq.html">FAQ</a><a href="../contact.html">Contact us</a><a href="../privacy.html">Privacy policy</a></div>
     </div>
     <div class="mx-legal"><span>© 2026 Mirsad Analytics, a Uneekli AI company</span><span>Mirsad Analytics is an independent tool and is not affiliated with, endorsed by or sponsored by Amazon. Amazon is a trademark of Amazon.com, Inc. or its affiliates.</span></div>
   </div>
 </footer>
 
-<script>
-  document.querySelectorAll('[data-mark]').forEach(function (el) {
-    el.innerHTML = document.getElementById('waypoint-svg').innerHTML;
-  });
-
-  function byteLength(str) {
-    return new TextEncoder().encode(str).length;
-  }
-
-  function bindCounter(fieldId, countId, limit, byBytes) {
-    var field = document.getElementById(fieldId);
-    var count = document.getElementById(countId);
-    function update() {
-      var len = byBytes ? byteLength(field.value) : field.value.length;
-      count.textContent = len + ' / ' + limit + (byBytes ? ' bytes' : '');
-      count.classList.toggle('over', len > limit);
-    }
-    field.addEventListener('input', update);
-    update();
-  }
-
-  bindCounter('title', 'title-count', 200, false);
-  ['b1', 'b2', 'b3', 'b4', 'b5'].forEach(function (id) { bindCounter(id, id + '-count', 255, false); });
-  bindCounter('description', 'description-count', 2000, false);
-
-  var backend = document.getElementById('backend');
-  var backendCount = document.getElementById('backend-count');
-  var overlapBox = document.getElementById('overlap-box');
-  var STOPWORDS = ['a', 'an', 'the', 'and', 'or', 'for', 'with', 'of', 'to', 'in', 'on', 'set', 'pack'];
-
-  function words(str) {
-    return (str.toLowerCase().match(/[a-z0-9]+/g) || []).filter(function (w) {
-      return w.length > 2 && STOPWORDS.indexOf(w) === -1;
-    });
-  }
-
-  function updateBackend() {
-    var len = byteLength(backend.value);
-    backendCount.textContent = len + ' / 250 bytes';
-    backendCount.classList.toggle('over', len > 250);
-
-    var titleBullets = words([
-      document.getElementById('title').value,
-      document.getElementById('b1').value,
-      document.getElementById('b2').value,
-      document.getElementById('b3').value,
-      document.getElementById('b4').value,
-      document.getElementById('b5').value
-    ].join(' '));
-    var backendWords = words(backend.value);
-    var duplicates = [];
-    backendWords.forEach(function (w) {
-      if (titleBullets.indexOf(w) !== -1 && duplicates.indexOf(w) === -1) duplicates.push(w);
-    });
-
-    if (!backend.value.trim()) {
-      overlapBox.innerHTML = '';
-    } else if (duplicates.length) {
-      overlapBox.innerHTML = '<span class="flag">Already covered by title/bullets, wasting backend space: ' + duplicates.join(', ') + '</span>';
-    } else {
-      overlapBox.innerHTML = '<span class="clear">No overlap with your title or bullets.</span>';
-    }
-  }
-
-  backend.addEventListener('input', updateBackend);
-  ['title', 'b1', 'b2', 'b3', 'b4', 'b5'].forEach(function (id) {
-    document.getElementById(id).addEventListener('input', updateBackend);
-  });
-  updateBackend();
-</script>
-
-<script src="../js/site.js?v=2"></script>
-<script>
-  (function () {
-    var cta = document.getElementById('mx-get');
-    function check() {
-      var n = 0;
-      ['title','b1','b2','b3','b4','b5','backend','description'].forEach(function (id) { var el = document.getElementById(id); if (el) n += el.value.trim().length; });
-      if (n >= 40) cta.classList.add('is-on');
-    }
-    document.querySelectorAll('.tool-panel input, .tool-panel textarea').forEach(function (el) { el.addEventListener('input', check); });
-  })();
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../app/config.js?v=2"></script>
+<script src="../js/listing-score.js?v=1"></script>
+<script src="../js/listing-builder.js?v=1"></script>
+<script src="../js/site.js?v=3"></script>
 </body></html>

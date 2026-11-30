@@ -1,3 +1,23 @@
+/* Signed-in visitors: replace "Log in" + "Sign up" with one "My account" button */
+(function () {
+  var signedIn = false;
+  try {
+    var raw = localStorage.getItem('sb-aohpeggeddovoaxmpaew-auth-token');
+    var tok = raw && JSON.parse(raw);
+    signedIn = !!(tok && (tok.refresh_token || (tok.currentSession && tok.currentSession.refresh_token)));
+  } catch (e) {}
+  if (!signedIn) return;
+  document.querySelectorAll('.mx-head .mx-login').forEach(function (a) { a.style.display = 'none'; });
+  document.querySelectorAll('.mx-head .mx-signup').forEach(function (a) {
+    a.textContent = 'My account';
+    a.setAttribute('href', a.getAttribute('href').replace('#signup', ''));
+    a.style.marginLeft = 'auto';
+  });
+  document.querySelectorAll('.mx-foot a').forEach(function (a) {
+    if (a.textContent.trim() === 'Log in') a.textContent = 'My account';
+  });
+})();
+
 (function () {
   var head = document.querySelector('.mx-head');
   if (!head) return;
