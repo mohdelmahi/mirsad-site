@@ -75,9 +75,14 @@
   $("#signout").addEventListener("click", async () => { await sb.auth.signOut(); });
 
   // ---------- dashboard ----------
-  function renderPlan(sub) {
+  function renderPlan(sub, isAdmin) {
     const box = $("#plan-box");
     const active = sub && ["active", "trialing", "past_due"].includes(sub.status);
+    if (isAdmin && !active) {
+      show($("#choose"), false);
+      box.innerHTML = `<p class="big">Professional <span class="pill">Admin</span></p><p class="muted">Admin accounts have full access to every tool, free of charge.</p>`;
+      return "professional";
+    }
     show($("#choose"), !active);
     if (!active) {
       box.innerHTML = `<p class="big">Free</p><p class="muted">You're on the free launch access. Choose a plan below when you're ready.</p>`;
@@ -121,9 +126,9 @@
     const form = $("#f-profile");
     ["full_name", "phone", "country", "address_line1", "address_line2", "city"].forEach((k) => { form.elements[k].value = p[k] || ""; });
     form.elements.email.value = user.email;
-    const plan = renderPlan(sub);
+    const plan = renderPlan(sub, !!p.is_admin);
     renderUsage(usage, plan || "starter");
-    const activePlan = sub && ["active", "trialing", "past_due"].includes(sub.status) ? plan : null;
+    const activePlan = p.is_admin ? "professional" : sub && ["active", "trialing", "past_due"].includes(sub.status) ? plan : null;
     await loadTracker(user, activePlan);
     loadDbCats(activePlan);
     return sub;
