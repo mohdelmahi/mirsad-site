@@ -78,9 +78,11 @@
   function renderPlan(sub, isAdmin) {
     const box = $("#plan-box");
     const active = sub && ["active", "trialing", "past_due"].includes(sub.status);
-    if (isAdmin && !active) {
+    if (isAdmin) {
       show($("#choose"), false);
-      box.innerHTML = `<p class="big">Professional <span class="pill">Admin</span></p><p class="muted">Admin accounts have full access to every tool, free of charge.</p>`;
+      box.innerHTML = `<p class="big">Professional <span class="pill">Admin</span></p><p class="muted">Admin accounts have full access to every tool, free of charge.</p>`
+        + (active ? `<button class="btn ghost" id="manage">Manage billing</button><p class="small muted">You also have a ${sub.plan === "professional" ? "Professional" : "Starter"} subscription. Admin access doesn't depend on it.</p>` : "");
+      if (active) $("#manage").addEventListener("click", openPortal);
       return "professional";
     }
     show($("#choose"), !active);
@@ -438,6 +440,7 @@
     box.querySelectorAll("[data-kw]").forEach((b) => b.addEventListener("click", async () => {
       const { error: e } = await sb.from("keywords").delete().eq("id", b.dataset.kw);
       if (e) { msg($("#kw-msg"), "Couldn't remove it. Please try again.", "err"); return; }
+      msg($("#kw-msg"), "Removed.", "ok");
       loadKeywords();
     }));
     $("#kw-copy")?.addEventListener("click", async () => {
