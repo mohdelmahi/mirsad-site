@@ -289,6 +289,7 @@ body.lt .mega .mi.off b{color:var(--ink2)}
 }
 </style>
 <link rel="stylesheet" href="css/light.css?v=3">
+<link rel="stylesheet" href="css/motion.css?v=2">
 </head>
 <body class="lt">
 
@@ -348,7 +349,7 @@ body.lt .mega .mi.off b{color:var(--ink2)}
     <div class="head"><h2>From a search to a shortlist in three steps</h2><p>No spreadsheets, no copying and pasting, no 60 open tabs.</p></div>
     <div class="steps">
       <div class="step"><div class="sv sv1"><div class="amz"><span class="amz-logo">amazon.ae</span><div class="amz-bar"><span>loaf pan</span><i>Search</i></div></div></div><div class="n">1</div><h3>Search on Amazon</h3><p>Open amazon.ae, amazon.sa or amazon.eg and search for any product idea, the way you normally would.</p></div>
-      <div class="step"><div class="sv"><img src="img/mirsad-panel-real.jpg" alt="Mirsad table listing 54 loaf pans from amazon.ae" loading="lazy"></div><div class="n">2</div><h3>Click the Mirsad button</h3><p>Mirsad reads every product on the page and opens a full research table on top of Amazon.</p></div>
+      <div class="step"><div class="sv sv2"><div class="amz-grid" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div><span class="m-btn" aria-hidden="true">M</span><div class="panel"><img src="img/mirsad-panel-real.jpg" alt="Mirsad table listing 54 loaf pans from amazon.ae" loading="lazy"><span class="scan" aria-hidden="true"></span></div></div><div class="n">2</div><h3>Click the Mirsad button</h3><p>Mirsad reads every product on the page and opens a full research table on top of Amazon.</p></div>
       <div class="step"><div class="sv sv3"><div class="exp"><div class="exp-h"><b>3 products shortlisted</b><span class="exp-b">Download</span></div>
 <div class="exp-r"><i></i><span>Non-stick loaf pan, silicone handles</span><em>AED 75.79</em></div>
 <div class="exp-r"><i></i><span>Carbon steel loaf pan, 28 x 15 cm</span><em>AED 11.82</em></div>
@@ -540,5 +541,6 @@ body.lt .mega .mi.off b{color:var(--ink2)}
   b.forEach(function(x,i){x.addEventListener('click',function(){b.forEach(function(y,j){y.setAttribute('aria-selected',i===j)});r.forEach(function(z,j){z.classList.toggle('on',i===j)})})});
 })();
 </script>
+<script src="js/motion.js?v=2"></script>
 </body>
 </html>
