@@ -1,0 +1,98 @@
+/* Mirsad motion and polish layer (homepage).
+   Rules: only transform/opacity animate, ease-out for entrances, under 300ms for UI,
+   hover effects only on real pointers, everything off for prefers-reduced-motion. */
+
+:root{
+  --ease-out:cubic-bezier(.23,1,.32,1);        /* ease-out-quint */
+  --ease-in-out:cubic-bezier(.645,.045,.355,1); /* ease-in-out-cubic */
+}
+
+/* ---------- 1. Polish basics ---------- */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.chip b,.facts b,.plan .amt b,.exp-r em,.exp-h b,.mx-cnt{font-variant-numeric:tabular-nums}
+.frame img,.pane .pic img,.gt img,.step .sv img{outline:1px solid rgba(19,35,58,.08);outline-offset:-1px}
+.mx-wa span{transition:opacity .2s ease,transform .2s ease}
+.btn,.mx-cta,.toggle button,.tabs [role=tab],.ai-tabs button{transition-property:transform,box-shadow,background-color,border-color,color;transition-duration:.15s;transition-timing-function:ease}
+.btn:active,.mx-cta:active,.toggle button:active,.tabs [role=tab]:active,.ai-tabs button:active{transform:scale(.97)}
+
+/* ---------- 2. Hero: calmer chip entrance (no overshoot) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .hero .chip{animation:mxChipIn .5s var(--ease-out) both}
+}
+@keyframes mxChipIn{from{opacity:0;transform:translateY(6px) scale(.95)}to{opacity:1;transform:none}}
+
+/* ---------- 3. Live product demo (How it works) ---------- */
+.steps .step{transition:opacity .3s ease}
+.steps .step .n{transition:transform .3s var(--ease-out)}
+.steps[data-demo] .step.is-on .n{transform:translateY(-2px)}
+
+/* step 1: typing + search press */
+.amz-bar span[data-typed]::after{animation:none}
+.amz-bar i{transition:transform .12s ease,filter .12s ease}
+.amz-bar i.is-press{transform:scale(.94);filter:brightness(.92)}
+
+/* step 2: Amazon results first, then the Mirsad table slides in over them */
+.sv2{position:relative}
+.sv2 .amz-grid{position:absolute;inset:8px;border-radius:8px;background:#fff;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;opacity:0;transition:opacity .35s ease}
+.sv2 .amz-grid div{border-radius:8px;background:linear-gradient(#EEF2F7 0 58%,transparent 58% 64%,#EEF2F7 64% 74%,transparent 74% 80%,#F4F6F9 80% 88%,transparent 88%)}
+.sv2 .m-btn{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:12px;background:#2457D6;color:#fff;font:800 20px/44px "Plus Jakarta Sans",system-ui,sans-serif;text-align:center;box-shadow:0 10px 24px -8px rgba(36,87,214,.8);opacity:0;transform:scale(.8);transition:transform .15s ease,opacity .25s ease;z-index:3}
+.sv2 .m-btn::after{content:"";position:absolute;inset:-6px;border-radius:16px;border:2px solid #2457D6;opacity:0;transform:scale(.9)}
+.sv2 .m-btn.is-ping::after{animation:mxPing .7s var(--ease-out)}
+.sv2 .panel{position:absolute;inset:8px;border-radius:8px;overflow:hidden;z-index:2;transition:opacity .4s var(--ease-out),transform .5s var(--ease-out)}
+.sv2 .panel img{width:100%;height:100%;object-fit:contain;display:block}
+.sv2 .panel .scan{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.95) 6%,#fff 100%);transform:translateY(102%);transition:transform 1.1s var(--ease-in-out)}
+/* closed state, only while the demo script runs */
+.steps[data-demo] .sv2:not(.is-open) .amz-grid{opacity:1}
+.steps[data-demo] .sv2:not(.is-open) .m-btn{opacity:1;transform:none}
+.steps[data-demo] .sv2 .m-btn.is-press{transform:scale(.9)}
+.steps[data-demo] .sv2:not(.is-open) .panel{opacity:0;transform:translateY(14px) scale(.98)}
+.steps[data-demo] .sv2:not(.is-open) .panel .scan{transform:none;transition:none}
+@keyframes mxPing{0%{opacity:.6;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
+
+/* step 3: ticks, counter, download */
+.exp-r{transition:background-color .2s ease}
+.exp-r i{transform:scale(1);transition:transform .25s var(--ease-out),background-color .2s ease}
+.steps[data-demo] .exp-r:not(.is-ticked) i{transform:scale(.6);background:#D5DCE6}
+.steps[data-demo] .exp-r:not(.is-ticked) i::after{opacity:0}
+.exp-r.is-ticked{background:rgba(23,157,91,.06)}
+.exp-b{transition:transform .12s ease,filter .12s ease}
+.exp-b.is-press{transform:scale(.92);filter:brightness(.9)}
+.exp-f span{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.exp-f span.is-hot{background:#179D5B;border-color:#179D5B;color:#fff}
+
+/* ---------- 4. Tools tabs: content and picture arrive in sequence ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .pane.on{animation:none}
+  .pane.on>div:first-child{animation:mxUp .26s var(--ease-out) both}
+  .pane.on .pic{animation:mxPic .32s .05s var(--ease-out) both}
+}
+@keyframes mxUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes mxPic{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+
+/* ---------- 5. Pricing: amounts roll when switching Monthly / Yearly ---------- */
+.plan .amt b{display:inline-block}
+.plan .amt b.is-out{animation:mxRollOut .12s ease-in forwards}
+.plan .amt b.is-in{animation:mxRollIn .22s var(--ease-out) both}
+.plan .aed.is-in{animation:mxFade .22s ease both}
+@keyframes mxRollOut{to{opacity:0;transform:translateY(-35%)}}
+@keyframes mxRollIn{from{opacity:0;transform:translateY(35%)}to{opacity:1;transform:none}}
+@keyframes mxFade{from{opacity:0}to{opacity:1}}
+
+/* ---------- 6. Card hover lift (desktop pointers only) ---------- */
+.gt,.plan{transition:transform .2s ease,box-shadow .2s ease}
+@media (hover:hover) and (pointer:fine){
+  .gt:hover{transform:translateY(-4px);box-shadow:0 28px 56px -30px rgba(19,35,58,.5)}
+  .plan:hover{transform:translateY(-4px);box-shadow:0 30px 60px -34px rgba(19,35,58,.45)}
+  .plan.pro:hover{box-shadow:0 36px 70px -32px rgba(36,87,214,.6)}
+}
+
+/* ---------- Reduced motion: no movement anywhere ---------- */
+@media (prefers-reduced-motion:reduce){
+  .btn,.mx-cta,.toggle button,.tabs [role=tab],.ai-tabs button,.gt,.plan,.exp-r,.exp-r i,.exp-b,.exp-f span,.amz-bar i,.steps .step,.steps .step .n{transition:none}
+  .btn:active,.mx-cta:active,.toggle button:active,.tabs [role=tab]:active,.ai-tabs button:active{transform:none}
+  .gt:hover,.plan:hover{transform:none}
+  .sv2 .amz-grid,.sv2 .m-btn,.sv2 .panel,.sv2 .panel .scan{transition:none}
+  .sv2 .m-btn.is-ping::after,.plan .amt b.is-out,.plan .amt b.is-in,.plan .aed.is-in{animation:none}
+}
