@@ -8,6 +8,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../app/app.css?v=3">
 <link rel="stylesheet" href="../css/light.css?v=2">
+<style>
+#rows tr.acc{cursor:pointer}#rows tr.acc:hover td{background:rgba(36,87,214,.04)}
+#rows td.num{text-align:right;font-variant-numeric:tabular-nums}
+#rows td.zero{color:#9AA6B5}
+#rows tr.det td{background:#F7F9FC;padding:16px 18px}
+.det-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.det-grid h4{margin:0 0 8px;font-size:14px}.det-grid ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}
+.det-grid .muted{font-size:14px}
+</style>
 </head>
 <body class="lt">
 <header class="top">
@@ -50,10 +59,11 @@
         <button class="btn ghost" id="refresh">Refresh</button>
       </div>
       <div class="tablewrap"><table>
-        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Country</th><th>Plan</th><th>Billing</th><th>Status</th><th>Next payment</th><th>Amount</th><th>Joined</th><th>Stripe</th></tr></thead>
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Country</th><th>Plan</th><th>Billing</th><th>Status</th><th>Next payment</th><th>Amount</th><th>Joined</th><th>Last sign-in</th><th title="Products in Product Tracker">Tracked</th><th title="Product Database searches this month">Searches</th><th title="Saved listings">Listings</th><th title="Mirsad AI reviews this month">AI</th><th title="Saved keywords">Keywords</th><th>Stripe</th></tr></thead>
         <tbody id="rows"></tbody>
       </table></div>
       <p id="count" class="small muted"></p>
+      <p class="small muted">Click a row to see what that person tracks and saves. Searches and AI are this month's counts.</p>
     </div>
   </section>
 </main>
@@ -68,7 +78,7 @@
   const fmtDate = (d) => d ? new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—";
   const money = (a, c) => a == null ? "—" : new Intl.NumberFormat("en", { style: "currency", currency: (c || "usd").toUpperCase() }).format(a / 100);
   const paying = (r) => ["active", "trialing", "past_due"].includes(r.status);
-  let all = [];
+  let all = [], activityOk = true, openId = null;
 
   $("#f-login").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -95,7 +105,7 @@
 
   function render() {
     const rows = filtered();
-    $("#rows").innerHTML = rows.map((r) => `<tr>
+    $("#rows").innerHTML = rows.map((r) => `<tr class="acc" data-id="${esc(r.user_id || r.id)}" title="Click to see activity">
       <td>${esc(r.full_name) || "—"}</td><td>${esc(r.email)}</td><td>${esc(r.phone) || "—"}</td><td>${esc(r.country) || "—"}</td>
       <td>${r.plan ? esc(r.plan[0].toUpperCase() + r.plan.slice(1)) : "Free"}</td>
       <td>${r.billing_interval === "year" ? "Yearly" : r.billing_interval === "month" ? "Monthly" : "—"}</td>
@@ -103,10 +113,31 @@
       <td>${paying(r) && !r.cancel_at_period_end ? fmtDate(r.current_period_end) : "—"}</td>
       <td>${paying(r) ? money(r.amount, r.currency) : "—"}</td>
       <td>${fmtDate(r.created_at)}</td>
+      <td>${r._last === undefined ? (activityOk ? "Never" : "—") : r._last ? fmtDate(r._last) : "Never"}</td>
+      ${[r._tracked.length, r._searches, r._listings.length, r._ai, r._keywords.length].map((n) => `<td class="num${n ? "" : " zero"}">${n}</td>`).join("")}
       <td>${r.stripe_customer_id ? `<a href="https://dashboard.stripe.com/customers/${esc(r.stripe_customer_id)}" target="_blank" rel="noopener">Open</a>` : "—"}</td>
-    </tr>`).join("") || `<tr><td colspan="11" class="muted">No matching accounts.</td></tr>`;
+    </tr>` + (openId === (r.user_id || r.id) ? detail(r) : "")).join("") || `<tr><td colspan="17" class="muted">No matching accounts.</td></tr>`;
     $("#count").textContent = `${rows.length} of ${all.length} accounts`;
   }
+
+  function detail(r) {
+    const store = (mk) => "https://www." + (mk || "amazon.ae").replace(/^https?:\/\//, "").replace(/^www\./, "");
+    const alerts = (t) => [t.alert_price_pct ? `price ${t.alert_price_pct}%` : "", t.alert_bsr_pct ? `BSR ${t.alert_bsr_pct}%` : "", t.alert_reviews ? "reviews" : "", t.alert_stock ? "stock" : ""].filter(Boolean).join(", ") || "off";
+    const tracked = r._tracked.length ? `<ul>${r._tracked.map((t) => `<li><a href="${store(t.marketplace)}/dp/${esc(t.asin)}" target="_blank" rel="noopener">${esc(t.asin)}</a> on ${esc(t.marketplace)}, since ${fmtDate(t.created_at)}. Alerts: ${esc(alerts(t))}</li>`).join("")}</ul>` : `<p class="muted">Nothing tracked yet.</p>`;
+    const listings = r._listings.length ? `<ul>${r._listings.map((l) => `<li>${esc(l.name || "Untitled")}, last saved ${fmtDate(l.updated_at)}</li>`).join("")}</ul>` : `<p class="muted">No saved listings.</p>`;
+    const kws = r._keywords.length ? `<p class="muted">${r._keywords.slice(0, 30).map((k) => esc(k.keyword)).join(", ")}${r._keywords.length > 30 ? "…" : ""}</p>` : `<p class="muted">No saved keywords.</p>`;
+    return `<tr class="det"><td colspan="17"><div class="det-grid">
+      <div><h4>Product Tracker (${r._tracked.length})</h4>${tracked}</div>
+      <div><h4>Saved listings (${r._listings.length})</h4>${listings}</div>
+      <div><h4>Keywords (${r._keywords.length})</h4>${kws}</div>
+      <div><h4>This month</h4><p class="muted">${r._searches} Product Database searches, ${r._ai} Mirsad AI reviews.<br>Last sign-in: ${r._last ? fmtDate(r._last) : activityOk ? "never" : "not available yet"}.</p></div>
+    </div></td></tr>`;
+  }
+  $("#rows").addEventListener("click", (e) => {
+    if (e.target.closest("a") || e.target.closest("tr.det")) return;
+    const tr = e.target.closest("tr.acc"); if (!tr) return;
+    openId = openId === tr.dataset.id ? null : tr.dataset.id; render();
+  });
 
   function stats() {
     const act = all.filter((r) => r.status === "active" || r.status === "trialing");
@@ -121,8 +152,9 @@
   }
 
   $("#export").addEventListener("click", () => {
-    const cols = ["full_name", "email", "phone", "country", "city", "plan", "billing_interval", "status", "cancel_at_period_end", "current_period_end", "amount", "currency", "created_at", "stripe_customer_id"];
-    const csv = [cols.join(",")].concat(filtered().map((r) => cols.map((c) => `"${String(c === "amount" && r.amount != null ? r.amount / 100 : r[c] ?? "").replace(/"/g, '""')}"`).join(","))).join("\n");
+    const cols = ["full_name", "email", "phone", "country", "city", "plan", "billing_interval", "status", "cancel_at_period_end", "current_period_end", "amount", "currency", "created_at", "last_sign_in", "tracked", "searches_this_month", "listings", "ai_reviews_this_month", "keywords", "stripe_customer_id"];
+    const val = (r, c) => ({ amount: r.amount != null ? r.amount / 100 : "", last_sign_in: r._last || "", tracked: r._tracked.length, searches_this_month: r._searches, listings: r._listings.length, ai_reviews_this_month: r._ai, keywords: r._keywords.length })[c] ?? r[c] ?? "";
+    const csv = [cols.join(",")].concat(filtered().map((r) => cols.map((c) => `"${String(val(r, c)).replace(/"/g, '""')}"`).join(","))).join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
     a.download = `mirsad-subscribers-${new Date().toISOString().slice(0, 10)}.csv`;
@@ -132,7 +164,24 @@
   async function load() {
     const { data, error } = await sb.from("admin_users").select("*").order("created_at", { ascending: false });
     if (error) { $("#count").textContent = "Couldn't load accounts: " + error.message; return; }
-    all = data || []; stats(); render();
+    all = data || [];
+    const month = new Date(); month.setDate(1); const m = month.toISOString().slice(0, 10);
+    const [tr, li, kw, us, ls] = await Promise.all([
+      sb.from("tracked").select("user_id,marketplace,asin,created_at,alert_price_pct,alert_bsr_pct,alert_reviews,alert_stock"),
+      sb.from("listings").select("user_id,name,updated_at"),
+      sb.from("keywords").select("user_id,keyword"),
+      sb.from("usage").select("user_id,month,searches,ai_advice").eq("month", m),
+      sb.rpc("admin_last_sign_in"),
+    ]);
+    const by = (res, id) => (res.data || []).filter((x) => x.user_id === id);
+    all.forEach((r) => {
+      const id = r.user_id || r.id;
+      r._tracked = by(tr, id); r._listings = by(li, id); r._keywords = by(kw, id);
+      const u = by(us, id)[0] || {}; r._searches = u.searches || 0; r._ai = u.ai_advice || 0;
+      const l = by(ls, id)[0]; r._last = l ? l.last_sign_in_at : undefined;
+    });
+    activityOk = !ls.error;
+    stats(); render();
   }
 
   async function route() {
