@@ -126,3 +126,81 @@
     document.querySelectorAll('.plans .amt b[data-pm]').forEach(function (el) { el.dataset.mxPrev = el.textContent; });
   }
 })();
+
+/* ===== Premium layer v2 ===== */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var head = document.querySelector('.mx-head');
+
+  // progress bar + header depth
+  var bar = document.createElement('div'); bar.className = 'mx-progress'; document.body.appendChild(bar);
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+      if (head) head.classList.toggle('is-scrolled', h.scrollTop > 8);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // hero aura
+  var hero = document.querySelector('.hero');
+  if (hero && !hero.querySelector('.mx-aura')) {
+    var a = document.createElement('div'); a.className = 'mx-aura'; a.setAttribute('aria-hidden', 'true');
+    a.innerHTML = '<i></i><i></i><i></i>'; hero.insertBefore(a, hero.firstChild);
+  }
+
+  if (reduce) return;
+
+  // chips start floating after they land
+  setTimeout(function () { document.querySelectorAll('.hero .chip').forEach(function (c) { c.classList.add('is-float'); }); }, 2300);
+
+  // 3D tilt on the hero screenshot
+  var frame = document.querySelector('.hero .frame'), shot = document.querySelector('.hero .shot');
+  if (frame && shot && fine) {
+    shot.addEventListener('mousemove', function (e) {
+      var r = shot.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      frame.style.transform = 'rotateY(' + (x * 7).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg) translateZ(0)';
+      frame.classList.add('is-tilting');
+    });
+    shot.addEventListener('mouseleave', function () { frame.style.transform = ''; frame.classList.remove('is-tilting'); });
+  }
+
+  // scroll reveals, staggered inside each group
+  var groups = [
+    ['.facts .w>div', 70], ['.sec .head, .tools-sec .head', 0], ['.steps .step', 120], ['.tabs', 0], ['.stage', 0, 'scale'],
+    ['.ai-tabs', 0], ['.vs', 0, 'scale'], ['.gal .gt', 90], ['.truth>div', 120], ['.who>div', 90],
+    ['.toggle', 0], ['.plans .plan', 120], ['.offer', 0], ['.faq details', 50], ['.final', 0, 'scale']
+  ];
+  var targets = [];
+  groups.forEach(function (g) {
+    document.querySelectorAll(g[0]).forEach(function (el, i) {
+      if (el.closest('.hero')) return;
+      el.setAttribute('data-reveal', g[2] || '');
+      el.style.setProperty('--d', (g[1] * i) + 'ms');
+      targets.push(el);
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('is-in'); io.unobserve(x.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(function (t) { io.observe(t); });
+  } else targets.forEach(function (t) { t.classList.add('is-in'); });
+
+  // spotlight on free-tool cards
+  if (fine) document.querySelectorAll('.gt').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // slowly rotating border on the Professional plan
+  var pro = document.querySelector('.plan.pro');
+  if (pro) { var ang = 120; setInterval(function () { if (document.hidden) return; ang = (ang + 1) % 360; pro.style.setProperty('--mx-ang', ang + 'deg'); }, 50); }
+})();
